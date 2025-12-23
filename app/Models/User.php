@@ -44,4 +44,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    #One User have a one Voter, relation with VoterCandidate.php
+    public function voter()
+    {
+        return $this->hasOne(Voter::class);
+    }
 }
